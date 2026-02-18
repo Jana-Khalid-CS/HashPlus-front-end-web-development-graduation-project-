@@ -1,0 +1,305 @@
+:root {
+  --charcoal: #2C3E50;
+  --orange: #FFB347;
+  --smoke: #F4F4F4;
+}
+
+body {
+  margin: 0;
+  background-color: var(--smoke);
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--charcoal);
+}
+
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--charcoal);
+}
+
+.login-card {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 350px;
+  text-align: center;
+}
+
+.login-card h2 { color: var(--charcoal); margin-bottom: 25px; }
+
+.form-group { margin-bottom: 15px; text-align: left; }
+
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.login-btn, .btn-save, .btn-add {
+  background-color: var(--orange);
+  color: var(--charcoal);
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover { background-color: #e6a23c; }
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background-color: var(--charcoal);
+  color: white;
+  position: fixed;
+  left: 0;
+  transition: 0.3s;
+  padding: 20px;
+}
+
+.sidebar-closed .sidebar { left: -250px; }
+
+.nav-link { color: var(--smoke); 
+  text-decoration: none; 
+  display: block; 
+  padding: 12px 15px; 
+  font-size: 18px;   
+  font-weight: 500;   
+  transition: 0.3s; }
+
+.nav-link:hover { color: var(--orange); 
+  background-color: rgba(255, 255, 255, 0.05); 
+  border-radius: 5px; }
+
+.main-content {
+  margin-left: 250px;
+  padding: 40px;
+  transition: 0.3s;
+}
+
+.sidebar-closed .main-content { margin-left: 0; }
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  flex: 1;
+  border-top: 4px solid var(--orange);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.table th { 
+  background-color: var(--charcoal); 
+  color: white; padding: 15px; 
+}
+
+.table td { 
+  padding: 12px; 
+  border-bottom: 1px solid #eee; 
+}
+
+.btn-edit { 
+  color: var(--charcoal); 
+  border: 1px solid var(--charcoal); 
+  background: none; padding: 5px 10px; 
+  border-radius: 3px; cursor: pointer; 
+}
+
+.btn-delete { color: #c0392b; background: none; border: none; cursor: pointer; font-weight: bold; }
+
+.toggle-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1000; 
+  background-color: var(--orange);
+  color: var(--charcoal);
+  border: none;
+  width: 35px; 
+  height: 35px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: 0.3s ease;
+}
+
+.toggle-btn:hover {
+  background-color: #e6a23c;
+}
+
+.sidebar {
+  padding-top: 60px; 
+}
+
+.logout-btn {
+  background-color: transparent; 
+  color: var(--smoke);           
+  border: 1px solid var(--smoke); 
+  padding: 5px;
+  width: 40%;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 15px;              
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: var(--orange); 
+  color: var(--charcoal);
+  border-color: var(--orange);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; 
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 400px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  position: relative;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+.btn-edit {
+  background-color: var(--charcoal);
+  border: none;
+  padding: 6px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  margin-right: 8px;
+  transition: 0.3s;
+}
+
+.btn-edit:hover {
+  background-color: var(--orange); 
+  color: var(--charcoal);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-cancel {
+  background: #eee;
+  border: none;
+  padding: 10px;
+  flex: 1;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.header-corner {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+}
+
+
+.header-logo {
+  width: 60px;  
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); 
+}
+
+
+.toggle-btn {
+  position: static; 
+  width: 35px;
+  height: 35px;
+ 
+}
+
+
+.logout-btn-link {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+
+}
+
+.btn-edit-link {
+  color: #2C3E50; 
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  margin-right: 15px;
+  font-size: 14px;
+}
+
+
+.btn-delete-link {
+  color: #FFB347; 
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.btn-edit-link:hover, .btn-delete-link:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+.card-grid {
+  display: flex;
+  gap: 35px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
